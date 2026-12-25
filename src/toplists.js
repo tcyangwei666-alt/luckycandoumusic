@@ -416,7 +416,23 @@ export function TopListsView(ctx) {
             openBatchAddModal(detail.tracks, ctx, 'append');
         });
 
-        infoChildren.push(el('div', { class: 'detail-header__actions' }, playAllBtn, downloadAllBtn));
+        const backBtn = el('button', {
+            class: 'ena-btn ena-btn--sm',
+            title: '返回排行榜',
+        }, icon('arrow-left'), el('span', { text: '返回排行榜' }));
+
+        backBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            actions.close();
+        });
+
+        infoChildren.push(el(
+            'div',
+            { class: 'detail-header__actions' },
+            backBtn,
+            playAllBtn,
+            downloadAllBtn
+        ));
 
         const info = el('div', { class: 'detail-header__info' }, ...infoChildren);
         header.appendChild(el('div', { class: 'detail-header__inner' }, cover, info));
